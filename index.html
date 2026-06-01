@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dream Numeric | Hero Slider</title>
+
+    <!-- Fonts & CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Swiper CSS (Pour le slide d'arrière-plan) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+        :root {
+            --primary: #1053f3;
+            --secondary: #0d46c1;
+            --dark-navy: #061153;
+            --bg: #f7f9ff;
+            --surface: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --shadow: rgba(16,83,243,0.12);
+            --font-main: 'Manrope', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--bg);
+        }
+        body {
+            font-family: var(--font-main);
+            margin: 0;
+            color: var(--text);
+            background: var(--bg);
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-main);
+            color: var(--dark-navy);
+        }
+        p, li, span, a {
+            font-family: var(--font-main);
+            color: var(--text);
+        }
+
+        /* --- NAVBAR STYLE --- */
+        .navbar { padding: 25px 0; background: var(--surface); border-bottom: 1px solid var(--border); z-index: 1000; }
+        .navbar-brand { font-weight: 800; font-size: 28px; color: var(--dark-navy) !important; letter-spacing: -1px; }
+        .navbar .nav-link {
+            color: var(--dark-navy);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .navbar .nav-link:hover,
+        .navbar .nav-link:focus {
+            color: var(--primary);
+        }
+        .navbar .nav-link.active {
+            color: var(--primary);
+        }
+        
+        /* --- THEME BUTTON --- */
+        .theme-btn {
+            background: var(--primary);
+            color: var(--surface) !important;
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            transition: 0.5s;
+        }
+        .btn-text { position: relative; display: block; overflow: hidden; height: 22px; }
+        .text-1 { display: block; transition: transform 0.5s cubic-bezier(0.5, 1, 0.5, 1); }
+        .theme-btn:hover .text-1 { transform: translateY(-100%); }
+        .text-1::after { content: attr(data-text); position: absolute; top: 100%; left: 0; display: block; }
+        .arrow-box {
+            background: var(--surface); width: 30px; height: 30px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-left: 15px; transition: 0.5s; color: var(--primary);
+        }
+        .theme-btn:hover .arrow-box { transform: rotate(45deg); background: var(--surface); color: var(--primary); }
+
+        /* --- HERO SLIDER --- */
+        .hero-slider { width: 100%; height: 100vh; position: relative; }
+
+        .navbar {
+            transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+        }
+        .navbar.scrolled {
+            background: rgba(255,255,255,0.85) !important;
+            border-bottom-color: rgba(240,240,240,0.7) !important;
+            box-shadow: 0 16px 40px rgba(16,83,243,0.08);
+            backdrop-filter: blur(12px);
+        }
+        
+        /* Overlay ciblé : on ajoute le dégradé uniquement sur chaque slide là où est le texte */
+        /* (le dégradé global sur .hero-slider est supprimé pour éviter de masquer tout le contenu) */
+
+        .swiper-slide {
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            position: relative; /* pour créer un contexte de pile propre */
+            z-index: 1;
+        }
+
+        /* Dégradé localisé : couvrira la partie gauche (où est le texte) */
+        .swiper-slide::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 70%; /* ajuste la largeur du dégradé sous le texte */
+            height: 100%;
+            background: linear-gradient(to right, rgba(6,17,83,0.95) 70%, rgba(6,17,83,0.6) 90%, rgba(6,17,83,0.0) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 9999; /* s'assurer que le texte reste au-dessus du dégradé */
+            color: #fff !important;
+            max-width: 800px;
+            /* Apparition plus fluide et garantie d'opacité */
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            mix-blend-mode: normal;
+        }
+
+        .sub-title {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 16px rgba(2,6,23,0.2);
+        }
+
+        .hero-title {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 800;
+            color: var(--surface);
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin-bottom: 25px;
+            text-shadow: 0 6px 30px rgba(2,6,23,0.7);
+        }
+        .hero-title span { color: var(--primary); text-shadow: 0 6px 30px rgba(2,6,23,0.7); }
+
+        .hero-desc {
+            font-size: 18px;
+            color: var(--surface);
+            opacity: 0.95;
+            margin-bottom: 40px;
+            max-width: 600px;
+            text-shadow: 0 4px 18px rgba(2,6,23,0.16);
+        }
+
+        /* --- ANIMATIONS DES TEXTES --- */
+        .swiper-slide-active .hero-content { opacity: 1; transform: translateY(0); }
+        .swiper-slide-active .hero-title { animation: fadeInLeft 1.1s both 0.25s; }
+        .swiper-slide-active .sub-title { animation: fadeInLeft 1.0s both 0.1s; }
+        .swiper-slide-active .hero-desc { animation: fadeInLeft 1.1s both 0.55s; }
+        .swiper-slide-active .theme-btn { animation: fadeInUp 1s both 0.9s; }
+
+        /* --- SECTION À PROPOS --- */
+.section-title {
+    font-size: clamp(32px, 5vw, 48px); /* S'adapte à la taille de l'écran */
+    font-weight: 800;
+    color: var(--dark-navy);
+    line-height: 1.2;
+    margin-bottom: 25px;
+    letter-spacing: -1.2px;
+}
+
+.section-title span {
+    color: var(--primary);
+}
+
+.sub-t {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 14px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+/* Style des blocs Mission et Vision */
+.border-primary {
+    border-color: var(--primary) !important;
+}
+
+.border-4 {
+    border-left-width: 4px !important;
+}
+
+/* Optimisation de l'image */
+.rounded-4 {
+    border-radius: 20px !important;
+}
+
+/* Texte de description */
+.about-desc {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+.py-100 {
+    padding: 100px 0;
+}
+/* --- REVEAL ON SCROLL (AOS-like) --- */
+[data-aos] {
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.9,.2,1);
+    will-change: opacity, transform;
+}
+[data-aos="fade-right"] { transform: translateX(-40px); }
+[data-aos="fade-left"] { transform: translateX(40px); }
+[data-aos="fade-up"] { transform: translateY(30px); }
+[data-aos].aos-animated { opacity: 1; transform: none; }
+
+/* --- SERVICES SECTION STYLE --- */
+.tv-service-section {
+    font-family: var(--font-main), sans-serif;
+}
+
+.tv-service-card {
+    background: var(--surface);
+    padding: 60px;
+    border-radius: 40px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.03);
+    transition: transform 0.45s ease, box-shadow 0.45s ease;
+    border-bottom: 1px solid var(--border);
+}
+
+.tv-service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 90px rgba(16, 83, 243, 0.12);
+}
+
+.service-content-box {
+    position: relative;
+}
+
+.service-number-big {
+    display: block;
+    margin-bottom: 18px;
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 800;
+    color: var(--primary);
+    opacity: 0.95;
+    line-height: 1;
+}
+
+.category-tag {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.video-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    background: var(--primary);
+    color: #fff !important;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: 0.4s;
+    z-index: 5;
+    box-shadow: 0 0 0 10px rgba(16, 83, 243, 0.1);
+}
+
+.video-play-btn:hover {
+    background: var(--dark-navy);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.learn-more-btn {
+    color: #fff;
+    background: var(--primary);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 26px;
+    border-radius: 50px;
+    transition: 0.3s ease;
+}
+
+.learn-more-btn:hover {
+    color: #fff;
+    background: var(--secondary);
+}
+.separator-line { height: 1px; background: var(--border); width: 100%; }
+
+.tech-tags { display: flex; flex-wrap: wrap; gap: 15px; }
+.tech-tags span {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark-navy);
+    background: rgba(16,83,243,0.08);
+    padding: 6px 14px;
+    border-radius: 10px;
+}
+
+.erp-grid .erp-item {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.erp-grid i { color: var(--primary); margin-right: 8px; }
+
+.badge-tech {
+    display: inline-block;
+    background: rgba(16, 83, 243, 0.12);
+    color: var(--primary);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 8px;
+}
+
+.service-image-box {
+    overflow: hidden;
+    border-radius: 28px;
+    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.08);
+    transition: transform 0.6s ease;
+    position: relative;
+}
+
+.service-image-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(16,83,243,0.05);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.service-image-box:hover::before {
+    opacity: 1;
+}
+
+.service-image-box img {
+    height: 380px;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease, filter 0.7s ease;
+}
+
+.service-image-box:hover img,
+.tv-service-card:hover .service-image-box img {
+    transform: scale(1.06);
+    filter: brightness(1.02);
+}
+
+    /* --- SECTION PROCESS PREMIUM --- */
+.tv-process-premium {
+    background-color: #061153; /* Le bleu marine exact */
+    padding: 120px 0;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Titre PROCESS en arrière-plan */
+.process-bg-title {
+    font-size: clamp(80px, 15vw, 160px);
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1;
+    letter-spacing: 10px;
+    margin-bottom: 40px;
+}
+.process-bg-title span {
+    color: #1053f3; /* Le O bleu */
+}
+
+.process-wrapper-main {
+    position: relative;
+    padding-top: 20px;
+}
+
+/* Ligne pointillée */
+.process-horizontal-line {
+    position: absolute;
+    top: 68px; /* Ajusté pour passer par les dots */
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    border-top: 2px dashed rgba(255, 255, 255, 0.2);
+    z-index: 1;
+}
+
+.process-item-full {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.step-label {
+    font-family: 'Manrope', sans-serif;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+/* Le point bleu sur la ligne */
+.step-dot {
+    width: 16px;
+    height: 16px;
+    background: #061153;
+    border: 2px solid #1053f3;
+    border-radius: 50%;
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.step-dot span {
+    width: 6px;
+    height: 6px;
+    background: #1053f3;
+    border-radius: 50%;
+}
+
+/* Cartes Glassmorphism */
+.process-card-glass {
+    background: rgba(255, 255, 255, 0.05); /* Effet translucide */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 40px 25px;
+    transition: 0.4s ease-in-out;
+    height: 100%;
+}
+
+.process-item-full:hover .process-card-glass {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #1053f3;
+    transform: translateY(-10px);
+}
+
+/* Icônes dans les carrés */
+.icon-box-sq {
+    width: 65px;
+    height: 65px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    transition: 0.4s;
+}
+.icon-box-sq img {
+    width: 35px;
+    height: auto;
+}
+
+.process-item-full:hover .icon-box-sq {
+    background: #1053f3;
+}
+
+/* Textes dans la carte */
+.process-card-glass .title {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+.process-card-glass p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* --- SECTION CONTACT AJUSTEMENTS --- */
+.py-120 { padding-top: 120px; padding-bottom: 120px; }
+
+.contact-form-white-card {
+        background: var(--surface);
+        padding: 50px;
+        border-radius: 30px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    }
+
+    .form-control-inotek, .form-select-inotek {
+        background: var(--bg);
+        border: 1px solid var(--border);
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    color: var(--dark-navy);
+    font-size: 15px;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.form-control-inotek:focus {
+    background: var(--surface);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(16, 83, 243, 0.1);
+    outline: none;
+}
+
+.btn-send-message {
+    background-color: var(--primary);
+    color: #fff;
+    width: 100%;
+    padding: 18px;
+    border-radius: 50px;
+    border: none;
+    font-weight: 700;
+    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-send-message:hover {
+        background-color: var(--secondary);
+    box-shadow: 0 10px 20px rgba(16, 83, 243, 0.3);
+}
+
+/* Box d'appel flottante */
+.call-anytime-box {
+    background-color: var(--primary);
+    padding: 25px 35px;
+    border-radius: 20px;
+    position: absolute;
+    top: 50%;
+    left: -50px; /* Chevauchement sur l'image */
+    transform: translateY(-50%);
+    z-index: 10;
+    box-shadow: 0 20px 40px rgba(16, 83, 243, 0.4);
+}
+
+.call-icon-circle {
+    width: 55px;
+    height: 55px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #fff;
+}
+
+.contact-image-container img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    min-height: 550px;
+}
+
+/* --- FOOTER STYLE --- */
+.footer-inotek-premium {
+    background-color: #040c3d; /* Marine encore plus sombre pour le footer */
+    color: #ffffff;
+}
+
+.footer-top-padding { padding-top: 100px; }
+
+.border-end-inotek {
+    border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-menu li { margin-bottom: 12px; }
+.footer-menu li a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+.footer-menu li a:hover {
+    color: var(--primary);
+    padding-left: 8px;
+}
+
+.footer-social-icons a {
+    width: 42px;
+    height: 42px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    margin-right: 10px;
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-social-icons a:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(-5px);
+}
+
+.border-white-10 { border-color: rgba(255,255,255,0.1) !important; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#top">DREAM <span style="color:var(--primary)">NUMERIC</span></a>
+            <div class="collapse navbar-collapse justify-content-center">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#top">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#propos">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <a href="#contact" class="theme-btn py-2 d-none d-lg-flex">
+                <span class="btn-text">
+                    <span class="text-1 text-white" data-text="Dévis gratuit">Dévis gratuit</span>
+                </span>
+                <span class="arrow-box"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Swiper Hero Section -->
+    <div id="top" class="swiper hero-slider">
+        <div class="swiper-wrapper">
+            
+            <!-- Slide 1 -->
+            <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
+                <div class="container">
+                    <div class="hero-content">
+                        <span class="sub-title"><i class="fa-solid fa-circle-check"></i> INNOVATIVE SOLUTIONS</span>
+                        <h1 class="hero-title">Innovative IT <br><span>Business</span></h1>
+                        <p class="hero-desc">Expertise en Nouvelles Technologies. Nous vous accompagnons dans le développement des solutions innovantes.</p>
+                        <a href="#services" class="theme-btn">
+                            <span class="btn-text"><span class="text-1 text-white" data-text="Discover More">Découvrir plus</span></span>
+                            <span class="arrow-box"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80');">
+                <div class="container">
+                    <div class="hero-content">
+                        <span class="sub-title"><i class="fa-solid fa-circle-check"></i> DIGITAL TRANSFORMATION</span>
+                        <h1 class="hero-title">Futur de la <br><span>Technologie</span></h1>
+                        <p class="hero-desc">Propulsez votre entreprise avec des outils numériques de pointe et une automatisation intelligente.</p>
+                        <a href="#services" class="theme-btn">
+                            <span class="btn-text"><span class="text-1 text-white" data-text="Start Project">Démarrer un projet</span></span>
+                            <span class="arrow-box"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Page 2: À PROPOS -->
+    <section class="py-100" style="padding: 120px 0;" id="propos">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80" class="img-fluid rounded-4 shadow-lg" alt="About">
+                </div>
+                <div class="col-lg-6 ps-lg-5" data-aos="fade-left">
+                    <span class="sub-t"><i class="fa-solid fa-circle-check"></i> Qui sommes-nous ?</span>
+                    <h2 class="section-title">L'innovation <span>accessible à tous</span></h2>
+                    <p class="mb-4">Dream Numeric est une entreprise spécialisée dans les <strong>Nouvelles Technologies de l'Information et de la Communication (NTIC)</strong>.</p>
+                    <div class="row g-4 mt-4">
+                        <div class="col-md-6 border-start border-primary border-4 ps-4">
+                            <h5 class="fw-bold mb-2">Notre Mission</h5>
+                            <p class="small m-0">Faciliter le développement de solutions innovantes à moindre coût pour optimiser vos processus et d'accroître leur 
+efficacité.</p>
+                        </div>
+                        <div class="col-md-6 border-start border-primary border-4 ps-4">
+                            <h5 class="fw-bold mb-2">Notre Vision</h5>
+                            <p class="small m-0">Devenir un partenaire technologique de référence offrant des solutions sur mesure qui répondent aux 
+besoins spécifiques de chaque client.</p>
+                        </div>
+                    </div>
+                    <div class="mt-5">
+                        <a href="#contact" class="theme-btn">
+                            <span class="btn-text"><span class="text-1 text-white" data-text="Démarrer un projet">Démarrer un projet</span></span>
+                            <span class="arrow-box"><i class="fa-solid fa-arrow-right"></i></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- SECTION SERVICES - DESIGN PREMIUM COMPLET -->
+<section class="tv-service-section py-100 bg-light" id="services">
+    <div class="container">
+        <!-- Titre de la Section -->
+        <div class="row mb-5">
+            <div class="col-lg-12 text-center">
+                <div class="section-title-wrap" data-aos="fade-up">
+                    <span class="sub-t justify-content-center">
+                        <i class="fa-solid fa-circle-check"></i> NOS EXPERTISES
+                    </span>
+                    <h2 class="section-title mt-3">Des solutions digitales pour <br><span>votre croissance</span></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="tv-service-list">
+            
+            <!-- Service 01: Web & Mobile (Page 4 du PDF) -->
+            <div class="tv-service-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="service-image-box position-relative">
+                            <div class="image-overlay-anim">
+                                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80" alt="Web & Mobile" class="img-fluid rounded-4">
+                            </div>
+                            <a href="#" class="video-play-btn"><i class="fa-sharp fa-solid fa-laptop-code"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 ps-lg-5">
+                        <div class="service-content-box">
+                            <div class="service-number-big">01.</div>
+                            <span class="category-tag">DEVELOPPEMENT</span>
+                            <h2 class="fw-800 mb-3 mt-2">Web & Applications Mobile</h2>
+                            <p class="service-desc mb-4">Création de solutions digitales adaptées : Sites web responsifs, PWA, Apps Natives (iOS/Android) et Hybrides. Intégration API, fonctionnalités hors-ligne et optimisation des performances énergétiques.</p>
+                            <a href="#contact" class="learn-more-btn">Démarrer un projet <i class="fa-solid fa-arrow-up-right ms-2"></i></a>
+                            <div class="separator-line my-4"></div>
+                            <div class="tech-tags">
+                                <span>React</span><span>Angular</span><span>Vue.js</span><span>Node.js</span><span>React Native</span><span>Flutter</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 02: Automatisation (Page 5 du PDF) -->
+            <div class="tv-service-card" data-aos="fade-up" data-aos-delay="200">
+               
+                <div class="row align-items-center">
+                    <div class="col-lg-6 order-lg-2">
+                        <div class="service-image-box position-relative">
+                            <div class="image-overlay-anim">
+                                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80" alt="Automation" class="img-fluid rounded-4">
+                            </div>
+                            <a href="#" class="video-play-btn"><i class="fa-solid fa-robot"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 pe-lg-5 order-lg-1">
+                        <div class="service-content-box">
+                            <div class="service-number-big">02.</div>
+                            <span class="category-tag">INTELLIGENCE ARTIFICIELLE</span>
+                            <h2 class="fw-800 mb-3 mt-2">Automatisation des Processus</h2>
+                            <p class="service-desc mb-4">Optimisation de vos flux de travail via l'IA pour réduire les tâches répétitives et minimiser les erreurs humaines. Gain de temps significatif et réduction des coûts opérationnels.</p>
+                            <div class="benefit-pills mb-4">
+                                <span class="badge-tech">Productivité</span><span class="badge-tech">Efficacité</span><span class="badge-tech">Qualité</span>
+                            </div>
+                            <a href="#contact" class="learn-more-btn">Optimiser mon business <i class="fa-solid fa-arrow-up-right ms-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 03: ERP (Page 6 du PDF) -->
+            <div class="tv-service-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="service-image-box position-relative">
+                            <div class="image-overlay-anim">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80" alt="ERP" class="img-fluid rounded-4">
+                            </div>
+                            <a href="#" class="video-play-btn"><i class="fa-solid fa-layer-group"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 ps-lg-5">
+                        <div class="service-content-box">
+                            <div class="service-number-big">03.</div>
+                            <span class="category-tag">GESTION INTEGREE</span>
+                            <h2 class="fw-800 mb-3 mt-2">Solutions ERP sur mesure</h2>
+                            <p class="service-desc mb-3">Systèmes unifiés intégrant et optimisant l'ensemble de vos processus métier :</p>
+                            <div class="erp-grid row g-2 mb-4">
+                                <div class="col-6 erp-item"><i class="fa-solid fa-check"></i> Gestion commerciale</div>
+                                <div class="col-6 erp-item"><i class="fa-solid fa-check"></i> Gestion des stocks</div>
+                                <div class="col-6 erp-item"><i class="fa-solid fa-check"></i> Comptabilité & Finance</div>
+                                <div class="col-6 erp-item"><i class="fa-solid fa-check"></i> CRM & Relation client</div>
+                                <div class="col-6 erp-item"><i class="fa-solid fa-check"></i> Ressources Humaines</div>
+                                <div class="col-6 erp-item"><i class="fa-solid fa-check"></i> Gestion de Projets</div>
+                                <div class="col-6 erp-item"><i class="fa-solid fa-check"></i> Business Intelligence</div>
+                                <div class="col-6 erp-item"><i class="fa-solid fa-check"></i> Logistique & Supply Chain</div>
+                            </div>
+                           
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 04: Support IT (Page 7 du PDF) -->
+            <div class="tv-service-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 order-lg-2">
+                        <div class="service-image-box position-relative">
+                            <div class="image-overlay-anim">
+                                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80" alt="Support" class="img-fluid rounded-4">
+                            </div>
+                            <a href="#" class="video-play-btn"><i class="fa-solid fa-headset"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 pe-lg-5 order-lg-1">
+                        <div class="service-content-box">
+                            <div class="service-number-big">04.</div>
+                            <span class="category-tag">MAINTENANCE</span>
+                            <h2 class="fw-800 mb-3 mt-2">Support IT & Sécurisation</h2>
+                            <p class="service-desc mb-4">Assistance technique complète pour maintenir vos systèmes en parfait état : Maintenance préventive/corrective, sécurisation des infrastructures et Helpdesk(Assistance utilisateurs) réactif.</p>
+                            <ul class="list-unstyled small fw-bold">
+                                <li class="mb-2"><i class="fa-solid fa-shield-halved text-primary me-2"></i> Protection des données</li>
+                                <li><i class="fa-solid fa-clock text-primary me-2"></i> Disponibilité 24/7</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 05: Formation (Page 7 du PDF) -->
+            <div class="tv-service-card" data-aos="fade-up" data-aos-delay="500" style="border-bottom: none;">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="service-image-box position-relative">
+                            <div class="image-overlay-anim">
+                                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80" alt="Formation" class="img-fluid rounded-4">
+                            </div>
+                            <a href="#" class="video-play-btn"><i class="fa-solid fa-graduation-cap"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 ps-lg-5">
+                        <div class="service-content-box">
+                            <div class="service-number-big">05.</div>
+                            <span class="category-tag">TRANSFERT DE COMPETENCES</span>
+                            <h2 class="fw-800 mb-3 mt-2">Formation & Accompagnement</h2>
+                            <p class="service-desc mb-4">Programmes adaptés pour maîtriser les outils technologiques. Ateliers pratiques, documentation technique et guides utilisateurs personnalisés.</p>
+                            <div class="tech-tags">
+                                <span>Ateliers Pratiques</span><span>Documentation</span><span>Suivi Personnalisé</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- SECTION PROCESS - DESIGN EXACT IMAGE -->
+<section class="tv-process-premium py-100" id="avantages">
+    <div class="container position-relative">
+        
+        <!-- Titre Géant en arrière-plan -->
+        <div class="process-bg-title text-center" data-aos="fade-down">
+            PR<span>O</span>CESS
+        </div>
+
+        <!-- Ligne et Étapes -->
+        <div class="process-wrapper-main">
+            <!-- La ligne pointillée horizontale -->
+            <div class="process-horizontal-line d-none d-lg-block"></div>
+
+            <div class="row g-4">
+                <!-- STEP 01 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="process-item-full">
+                        <div class="step-label">STEP 01</div>
+                        <div class="step-dot"><span></span></div>
+                        <div class="process-card-glass">
+                            <div class="icon-box-sq">
+                                <img src="https://html.themevally.com/2025/inotek/assets/images/process/hm1-icon1.webp" alt="">
+                            </div>
+                            <h3 class="title">Coûts optimisés</h3>
+                            <p>Des solutions développées à moindre coût sans compromettre la qualité.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 02 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="process-item-full">
+                        <div class="step-label">STEP 02</div>
+                        <div class="step-dot"><span></span></div>
+                        <div class="process-card-glass">
+                            <div class="icon-box-sq">
+                                <img src="https://html.themevally.com/2025/inotek/assets/images/process/hm1-icon2.webp" alt="">
+                            </div>
+                            <h3 class="title">Délais réduits</h3>
+                            <p>Temps de développement optimisés pour une mise en production rapide.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 03 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="process-item-full">
+                        <div class="step-label">STEP 03</div>
+                        <div class="step-dot"><span></span></div>
+                        <div class="process-card-glass">
+                            <div class="icon-box-sq">
+                                <img src="https://html.themevally.com/2025/inotek/assets/images/process/hm1-icon3.webp" alt="">
+                            </div>
+                            <h3 class="title">Solutions sur mesure</h3>
+                            <p>Développements personnalisés qui s'adaptent à votre environnement.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 04 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="process-item-full">
+                        <div class="step-label">STEP 04</div>
+                        <div class="step-dot"><span></span></div>
+                        <div class="process-card-glass">
+                            <div class="icon-box-sq">
+                                <img src="https://html.themevally.com/2025/inotek/assets/images/process/hm1-icon4.webp" alt="">
+                            </div>
+                            <h3 class="title">Suivi Complet</h3>
+                            <p>Un accompagnement de A à Z, de l'analyse au support technique.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION CONTACT (Design Premium Inotek) -->
+    <section class="tv-contact-section py-120" id="contact">
+        <div class="container">
+            <div class="contact-main-wrapper" style="background-color: var(--dark-navy); border-radius: 40px; overflow: hidden;">
+                <div class="row align-items-center g-0">
+                    <!-- Formulaire (Carte blanche à gauche) -->
+                    <div class="col-lg-5 p-4 p-md-5" data-aos="fade-right">
+                        <div class="contact-form-white-card">
+                            <h3 class="fw-800 mb-4" style="color: var(--dark-navy);">Demandez un appel</h3>
+                            <form action="#">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <input type="text" class="form-control-inotek" placeholder="Votre Nom">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="email" class="form-control-inotek" placeholder="Votre Email">
+                                    </div>
+                                    <div class="col-12">
+                                        <select class="form-select-inotek">
+                                            <option selected disabled>Sélectionnez un service</option>
+                                            <option>Développement Web & Mobile</option>
+                                            <option>Automatisation des tâches</option>
+                                            <option>Développement ERP</option>
+                                            <option>Support IT & Formation</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <textarea class="form-control-inotek" rows="4" placeholder="Votre message"></textarea>
+                                    </div>
+                                    <div class="col-12 mt-4">
+                                        <button class="btn-send-message">
+                                            Envoyer le message <i class="fa-solid fa-arrow-right ms-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Zone d'appel et Image (Droite) -->
+                    <div class="col-lg-7 position-relative d-none d-lg-block" data-aos="fade-left">
+                        <div class="contact-image-container">
+                            <!-- Box Bleue Appel -->
+                            <div class="call-anytime-box">
+                                <div class="d-flex align-items-center">
+                                    <div class="call-icon-circle">
+                                        <i class="fa-solid fa-phone-volume"></i>
+                                    </div>
+                                    <div class="text-start ms-3">
+                                        <span class="d-block small text-white-50">Appelez-nous 24/7</span>
+                                        <h4 class="m-0 fw-800 text-white">+242 06 911 7754</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Image avec overlay subtil -->
+                            <img src="https://html.themevally.com/2025/inotek/assets/images/contact/hm1-img01.webp" alt="Contact Dream Numeric" class="img-fluid hero-contact-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (Design Premium Inotek) -->
+    <footer class="footer-inotek-premium">
+        <div class="container">
+            <div class="row footer-top-padding gy-5">
+                <!-- Colonne 1: Logo & Contact Direct -->
+                <div class="col-lg-4 pe-lg-5">
+                    <div class="footer-widget border-end-inotek">
+                        <h2 class="text-white fw-900 mb-4">DREAM<span style="color:var(--primary)">.</span>NUMERIC</h2>
+                        <p class="text-white-50 mb-4" style="max-width: 300px;">Expertise en Nouvelles Technologies de l'Information et de la Communication (NTIC). L'innovation accessible à tous.</p>
+                        
+                        <div class="contact-footer-item mb-3">
+                            <span class="d-block text-primary small fw-bold mb-1">CONVERSATION GRATUITE</span>
+                            <a href="mailto:contact@pontonweb.cg" class="text-white text-decoration-none fw-bold fs-5">contact@pontonweb.cg</a>
+                        </div>
+                        
+                        <div class="contact-footer-item mb-4">
+                            <span class="d-block text-primary small fw-bold mb-1">LOCALISATION :</span>
+                            <span class="text-white fw-bold">Pointe-Noire, Congo</span>
+                        </div>
+
+                        <div class="footer-social-icons">
+                            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne 2: Information -->
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="text-white fw-bold mb-4">Navigation</h5>
+                    <ul class="list-unstyled footer-menu">
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#propos">À Propos</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 3: Services -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white fw-bold mb-4">Expertises</h5>
+                    <ul class="list-unstyled footer-menu">
+                        <li><a href="#">Développement Web & Mobile</a></li>
+                        <li><a href="#">Automatisation & IA</a></li>
+                        <li><a href="#">Développement ERP</a></li>
+                        <li><a href="#">Support IT & Formation</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 4: Newsletter -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white fw-bold mb-4">Site Web</h5>
+                    <p class="text-white-50 mb-3 small">Visitez notre plateforme pour plus d'informations sur nos solutions innovantes.</p>
+                    <a href="https://www.pontonweb.cg" class="theme-btn py-2 px-4 w-100 justify-content-center" style="font-size: 14px;">
+                        <span class="btn-text"><span class="text-1 text-white" data-text="pontonweb.cg">www.pontonweb.cg</span></span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer-bottom-bar py-4 mt-5 border-top border-white-10">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="m-0 text-white-50 small">Copyright © 2025 <span class="text-white fw-bold">Dream Numeric</span>. Tous droits réservés.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                        <a href="#" class="text-white-50 text-decoration-none small me-3">Politique de confidentialité</a>
+                        <a href="#" class="text-white-50 text-decoration-none small">Mentions légales</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Swiper JS & Init -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        const swiper = new Swiper('.hero-slider', {
+            loop: true,
+            effect: 'fade', // Effet de fondu comme dans la vidéo
+            speed: 1000,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            }
+        });
+    </script>
+    <script>
+        // Simple IntersectionObserver to animate elements with data-aos (AOS-like)
+        document.addEventListener('DOMContentLoaded', function () {
+            const nodes = document.querySelectorAll('[data-aos]');
+            if (!nodes.length) return;
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('aos-animated');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            nodes.forEach(n => observer.observe(n));
+
+            const navbar = document.querySelector('.navbar');
+            const toggleNavbar = () => {
+                if (window.scrollY > 40) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            };
+            toggleNavbar();
+            window.addEventListener('scroll', toggleNavbar);
+        });
+    </script>
+</body>
+</html>
