@@ -115,7 +115,7 @@
         }
 
         /* Dégradé localisé : couvrira la partie gauche (où est le texte) */
-        .swiper-slide::after {
+        .hero-slider .swiper-slide::after {
             content: '';
             position: absolute;
             top: 0;
@@ -709,6 +709,193 @@
 
 .border-white-10 { border-color: rgba(255,255,255,0.1) !important; }
 
+
+/* --- PRODUITS --- */
+.product-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: 0.4s;
+    border: 1px solid #eee;
+}
+.product-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+.product-img { position: relative; height: 200px; overflow: hidden; }
+.product-img img { width: 100%; height: 100%; object-fit: cover; }
+.product-tag { 
+    position: absolute; top: 15px; left: 15px; background: var(--primary); 
+    color: #fff; font-size: 10px; font-weight: 800; padding: 5px 12px; border-radius: 50px; 
+}
+.product-content { padding: 25px; }
+
+/* --- RÉALISATIONS (PORTFOLIO) --- */
+.project-box-premium {
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    height: 400px;
+}
+.project-box-premium img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+.project-overlay {
+    position: absolute; bottom: 0; left: 0; width: 100%; padding: 40px;
+    background: linear-gradient(to top, rgba(6,17,83,0.95), transparent);
+    transform: translateY(20px); transition: 0.4s;
+}
+.project-box-premium:hover img { transform: scale(1.1); }
+.project-box-premium:hover .project-overlay { transform: translateY(0); }
+.project-link-btn {
+    position: absolute; right: 40px; bottom: 40px; width: 50px; height: 50px;
+    background: var(--primary); color: #fff; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; text-decoration: none;
+}
+
+
+/* --- BRANDS SECTION STYLE  client--- */
+.brands-wrap-border {
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.py-60 {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+.letter-spacing-2 {
+    letter-spacing: 2px;
+}
+
+/* Style individuel du logo */
+.brand-logo-item {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+    transition: transform 0.4s ease-in-out;
+}
+
+.brand-logo-item img {
+    max-width: 150px;
+    height: auto;
+    filter: none;
+    opacity: 1;
+    transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+}
+
+.brand-logo-item:hover img {
+    transform: scale(1.05);
+    opacity: 1;
+}
+
+.brands-slider-container {
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.brands-swiper-inotek .swiper-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.brands-swiper-inotek .swiper-slide {
+    width: auto;
+    display: flex;
+    justify-content: center;
+}
+
+.brand-logo-item {
+    min-height: 100px;
+    padding: 20px 0;
+}
+
+
+/* Correction Swiper pour défilement fluide */
+.brands-swiper-inotek {
+    overflow: hidden;
+}
+
+
+/* --- SECTION ÉVÉNEMENTS (BLOG CARDS) --- */
+.event-card-premium {
+    background: #ffffff;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid #f0f0f0;
+    height: 100%;
+}
+
+.event-card-premium:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 60px rgba(16, 83, 243, 0.08);
+}
+
+.event-img-wrap {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+}
+
+.event-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.6s;
+}
+
+.event-card-premium:hover .event-img-wrap img {
+    transform: scale(1.1);
+}
+
+/* Badge de date flottant */
+.event-date-badge {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 15px;
+    font-weight: 800;
+    font-size: 13px;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(16, 83, 243, 0.3);
+}
+.event-date-badge span {
+    display: block;
+    font-size: 20px;
+}
+
+.event-content-premium {
+    padding: 35px 30px;
+}
+
+.event-meta {
+    font-size: 13px;
+    font-weight: 700;
+    color: #888;
+}
+
+.read-more-link {
+    font-weight: 800;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.read-more-link:hover {
+    letter-spacing: 0.5px;
+    color: var(--dark-navy);
+}
+
+
     </style>
 </head>
 <body>
@@ -722,9 +909,12 @@
             </button>
             <div class="collapse navbar-collapse justify-content-center" id="mainNavbar">
                 <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link" href="#top">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#propos">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#top">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#propos">À propos</a></li>
                     <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#produits">Produits</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#realisations">Réalisations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#evenements">Événements</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                 </ul>
             </div>
@@ -757,7 +947,7 @@
             </div>
 
             <!-- Slide 2 -->
-            <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80');">
+            <div class="swiper-slide" style="background-image: url('https://scontent.fbzv3-2.fna.fbcdn.net/v/t39.30808-6/621649867_2292275954611931_8923558955487780706_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=127cfc&_nc_ohc=wBJiGw7qH_sQ7kNvwFoZRly&_nc_oc=AdoIGwveTWCVCAp198OAyFRGUg5O64UdMsuUPtJG483MFbNYLJrRswaCiXyIBI-2qt3WNRy2omiRM-me9SH_FkiH&_nc_zt=23&_nc_ht=scontent.fbzv3-2.fna&_nc_gid=25kRNoltUh3JkKvEvBHc2g&_nc_ss=7b2a8&oh=00_Af8_iUXCfjAywk3CSJGLaZ-Y1qpT-ZsTN7hl9Z5DrPdIIQ&oe=6A24696D');">
                 <div class="container">
                     <div class="hero-content">
                         <span class="sub-title"><i class="fa-solid fa-circle-check"></i> DIGITAL TRANSFORMATION</span>
@@ -779,7 +969,7 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
-                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80" class="img-fluid rounded-4 shadow-lg" alt="About">
+                    <img src="https://scontent.fbzv3-2.fna.fbcdn.net/v/t39.30808-6/487977035_2049514522221410_3629058404573097580_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=qEVQ3cgryNUQ7kNvwHqKnCV&_nc_oc=AdocJqx8fohmiAsITbReAfJGDGg9uurnoo7x8UlzQZBKN3XoNHOS8QyW6wMEPoS_yPEdxnc44dJB0WGbNEFL_qZO&_nc_zt=23&_nc_ht=scontent.fbzv3-2.fna&_nc_gid=yHZWN21pyGM6MtZ0B60zrQ&_nc_ss=7b2a8&oh=00_Af-eQfoGdP8ZwB_VlmUs2L6H6nihhaaXgPv0O8EOs50Rlw&oe=6A2471A4" class="img-fluid rounded-4 shadow-lg" alt="About">
                 </div>
                 <div class="col-lg-6 ps-lg-5" data-aos="fade-left">
                     <span class="sub-t"><i class="fa-solid fa-circle-check"></i> Qui sommes-nous ?</span>
@@ -831,7 +1021,7 @@ besoins spécifiques de chaque client.</p>
                     <div class="col-lg-6">
                         <div class="service-image-box position-relative">
                             <div class="image-overlay-anim">
-                                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80" alt="Web & Mobile" class="img-fluid rounded-4">
+                                <img src="https://scontent.fbzv3-2.fna.fbcdn.net/v/t39.30808-6/618037418_2289025941603599_4722413374062728828_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_ohc=-OrnB4FXmckQ7kNvwEsnQJZ&_nc_oc=AdrL2f-4MUZIiNvibItEW7Hz2nLGs_Zglt4_flsHeXssEYG98HjjvCk-qgd9KW8qCYhPckDqsezG3KObLHx_buFm&_nc_zt=23&_nc_ht=scontent.fbzv3-2.fna&_nc_gid=rNoLBAKBdz2MbRrPp3m58w&_nc_ss=7b2a8&oh=00_Af-JutanHyCJ7yvF-s9LibSwP39V1AR3FHJKdZoHKbdI4g&oe=6A247EB1" alt="Web & Mobile" class="img-fluid rounded-4">
                             </div>
                             <a href="#" class="video-play-btn"><i class="fa-sharp fa-solid fa-laptop-code"></i></a>
                         </div>
@@ -944,7 +1134,7 @@ besoins spécifiques de chaque client.</p>
                     <div class="col-lg-6">
                         <div class="service-image-box position-relative">
                             <div class="image-overlay-anim">
-                                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80" alt="Formation" class="img-fluid rounded-4">
+                                <img src="https://scontent.fbzv3-2.fna.fbcdn.net/v/t39.30808-6/644362399_2322281734944686_7285871588266569915_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_ohc=5ODBK1cIh1AQ7kNvwF5EXRx&_nc_oc=AdqewjRqhTZvhXKILgp_AzWW1b7RzcVw7QRmKOiqMB_CCB0siz8qg12Mfd5Jz93CPP6I3OdfdMbCt7AxzAmq5W9z&_nc_zt=23&_nc_ht=scontent.fbzv3-2.fna&_nc_gid=ol3MXlrTzKXHoKmLVXycSQ&_nc_ss=7b2a8&oh=00_Af8sqZzh9abe7AjOj_TnSFWMeAPf0Sa3MPDBWsc5rgpYRw&oe=6A246B5A" alt="Formation" class="img-fluid rounded-4">
                             </div>
                             <a href="#" class="video-play-btn"><i class="fa-solid fa-graduation-cap"></i></a>
                         </div>
@@ -966,6 +1156,230 @@ besoins spécifiques de chaque client.</p>
         </div>
     </div>
 </section>
+
+
+<!-- SECTION PRODUITS (Solutions Logicielles) -->
+    <section class="tv-products-section py-120 bg-white" id="produits">
+        <div class="container">
+            <div class="row mb-5 align-items-end">
+                <div class="col-lg-7" data-aos="fade-up">
+                    <span class="sub-t"><i class="fa-solid fa-circle-check"></i> NOS SOLUTIONS</span>
+                    <h2 class="section-title">Logiciels & <span>Produits Prêts à l'Emploi</span></h2>
+                </div>
+                
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80" alt="Project 1" alt="ERP">
+                            <span class="product-tag">Best-Seller</span>
+                        </div>
+                        <div class="product-content">
+                            <h4>Dream ERP Cloud</h4>
+                            <p class="small">Gestion complète : Finance, RH, et Stock unifiés dans le cloud.</p>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80" alt="Automation">
+                        </div>
+                        <div class="product-content">
+                            <h4>AutoBot AI</h4>
+                            <p class="small">Moteur d'automatisation intelligent pour vos processus répétitifs.</p>
+                           
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80" alt="API">
+                        </div>
+                        <div class="product-content">
+                            <h4>Connect Native</h4>
+                            <p class="small">Framework de synchronisation de données pour applications mobiles.</p>
+                           
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION RÉALISATIONS (Portfolio) -->
+    <section class="tv-project-section py-120 bg-light" id="realisations">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="sub-t justify-content-center"><i class="fa-solid fa-circle-check"></i> NOS RÉALISATIONS</span>
+                <h2 class="section-title">Succès <span>Récents</span></h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6" data-aos="fade-up">
+                    <div class="project-box-premium">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80" alt="Project 1">
+                        <div class="project-overlay">
+                            <span class="small text-primary fw-bold">DÉVELOPPEMENT ERP</span>
+                            <h4 class="text-white">Refonte du système logistique - Client Export</h4>
+                           
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-box-premium">
+                        <img src="https://scontent.fbzv3-2.fna.fbcdn.net/v/t39.30808-6/583547967_2235422283630632_1294000859321120181_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_ohc=UUv19Ggd9AEQ7kNvwFiUagL&_nc_oc=Adr94dwcPI1zkckAlmlBnJrRSEhuTdUmfm6NTCJIccdG3axmAdIY8vKOpBFFeNtlefKhcwQveM8CXJB83owOGEyb&_nc_zt=23&_nc_ht=scontent.fbzv3-2.fna&_nc_gid=gOXxQpWNZ-Z46ITE56aKFw&_nc_ss=7b2a8&oh=00_Af8KI855RPgMmlil5BpO1ApGPYfzhtaxDYIdh6UTYHVzaw&oe=6A248A1F" alt="Project 2">
+                        <div class="project-overlay">
+                            <span class="small text-primary fw-bold">MOBILE APP</span>
+                            <h4 class="text-white">Application Fintech pour le marché Congolais</h4>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--==============================
+    SECTION CLIENTS (Design Exact Inotek)
+==============================-->
+<section class="tv-brands-section bg-white" id="partenaires">
+    <div class="container">
+        <div class="brands-wrap-border">
+            <!-- Ligne de séparation supérieure -->
+            <div class="row align-items-center">
+                <div class="col-lg-12">
+                    <div class="brands-slider-container py-60">
+                        <!-- Titre discret optionnel style Inotek -->
+                        <div class="text-center mb-5" data-aos="fade-up">
+                            <h2 class="section-title">Ils nous font <span>confiance</span></h2>
+                        </div>
+
+                        <!-- Swiper Slider -->
+                        <div class="swiper brands-swiper-inotek">
+                            <div class="swiper-wrapper">
+                                <!-- Client 1 -->
+                                <div class="swiper-slide">
+                                    <div class="brand-logo-item">
+                                        <img src="https://html.themevally.com/2025/inotek/assets/images/brands/01.webp" alt="Client 1">
+                                    </div>
+                                </div>
+                                <!-- Client 2 -->
+                                <div class="swiper-slide">
+                                    <div class="brand-logo-item">
+                                        <img src="https://html.themevally.com/2025/inotek/assets/images/brands/02.webp" alt="Client 2">
+                                    </div>
+                                </div>
+                                <!-- Client 3 -->
+                                <div class="swiper-slide">
+                                    <div class="brand-logo-item">
+                                        <img src="https://html.themevally.com/2025/inotek/assets/images/brands/03.webp" alt="Client 3">
+                                    </div>
+                                </div>
+                                <!-- Client 4 -->
+                                <div class="swiper-slide">
+                                    <div class="brand-logo-item">
+                                        <img src="https://html.themevally.com/2025/inotek/assets/images/brands/04.webp" alt="Client 4">
+                                    </div>
+                                </div>
+                                <!-- Client 5 -->
+                                <div class="swiper-slide">
+                                    <div class="brand-logo-item">
+                                        <img src="https://html.themevally.com/2025/inotek/assets/images/brands/05.webp" alt="Client 5">
+                                    </div>
+                                </div>
+                                <!-- Client 6 (Doublon pour fluidité) -->
+                                <div class="swiper-slide">
+                                    <div class="brand-logo-item">
+                                        <img src="https://html.themevally.com/2025/inotek/assets/images/brands/01.webp" alt="Client 6">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!--==============================
+    SECTION ÉVÉNEMENTS (Design exact Inotek : "Latest Blog/Events")
+    ==============================-->
+    <section class="tv-blog-section py-120 bg-light" id="evenements">
+        <div class="container">
+            <div class="row mb-5 justify-content-between align-items-end">
+                <div class="col-lg-6" data-aos="fade-up">
+                    <span class="sub-t"><i class="fa-solid fa-circle-check"></i> ACTUALITÉS & ATELIERS</span>
+                    <h2 class="section-title">Restez à l'écoute de nos <br><span>dernières innovations</span></h2>
+                </div>
+               
+            </div>
+
+            <div class="row g-4">
+                <!-- Événement 1 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="event-card-premium">
+                        <div class="event-img-wrap">
+                            <img src="https://scontent.fbzv3-2.fna.fbcdn.net/v/t39.30808-6/621649867_2292275954611931_8923558955487780706_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=127cfc&_nc_ohc=wBJiGw7qH_sQ7kNvwFoZRly&_nc_oc=AdoIGwveTWCVCAp198OAyFRGUg5O64UdMsuUPtJG483MFbNYLJrRswaCiXyIBI-2qt3WNRy2omiRM-me9SH_FkiH&_nc_zt=23&_nc_ht=scontent.fbzv3-2.fna&_nc_gid=25kRNoltUh3JkKvEvBHc2g&_nc_ss=7b2a8&oh=00_Af8_iUXCfjAywk3CSJGLaZ-Y1qpT-ZsTN7hl9Z5DrPdIIQ&oe=6A24696D" alt="Workshop">
+                          
+                        </div>
+                        <div class="event-content-premium">
+                            <div class="event-meta mb-2">
+                                <span class="me-3"><i class="fa-solid fa-location-dot text-primary me-1"></i> Pointe-Noire</span>
+                                <span><i class="fa-solid fa-tag text-primary me-1"></i> Atelier</span>
+                            </div>
+                            <h4 class="fw-800 mb-3"><a href="#" class="text-dark text-decoration-none">L'IA au service des PME : Session pratique</a></h4>
+                            <p class="small text-muted mb-4">Découvrez comment l'automatisation transforme la gestion administrative quotidienne...</p>
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Événement 2 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="event-card-premium">
+                        <div class="event-img-wrap">
+                            <img src="https://scontent.fbzv3-2.fna.fbcdn.net/v/t39.30808-6/505583621_2102181053621423_7051174617428135391_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=833d8c&_nc_ohc=tlUCOXF-Gx0Q7kNvwGzL9wF&_nc_oc=AdoRb_IgunPSxrpZxWsT9sjWmkwK3U2vFnaXvGgWg7-izN8DSonvGwYUilMVdBnHCwtVjoKlrvYyF6ytXm25LmJo&_nc_zt=23&_nc_ht=scontent.fbzv3-2.fna&_nc_gid=bVv71BH2E4WPsf7zPkzfmg&_nc_ss=7b2a8&oh=00_Af9R4_PtaaIkvAVIVRKAup48cIOsiOPzJJL-jZg9bY2YCA&oe=6A2470B0" alt="ERP">
+                          
+                        </div>
+                        <div class="event-content-premium">
+                            <div class="event-meta mb-2">
+                                <span class="me-3"><i class="fa-solid fa-video text-primary me-1"></i> Webinar</span>
+                                <span><i class="fa-solid fa-tag text-primary me-1"></i> ERP</span>
+                            </div>
+                            <h4 class="fw-800 mb-3"><a href="#" class="text-dark text-decoration-none">Webinar : Communaute Dream</a></h4>
+                            <p class="small text-muted mb-4">Une immersion dans les nouvelles applications developpées avec l'intelligence artificielle...</p>
+                           
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Événement 3 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="event-card-premium">
+                        <div class="event-img-wrap">
+                            <img src="https://scontent.fbzv3-2.fna.fbcdn.net/v/t39.30808-6/539035303_2164074484098746_8597078504223845111_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_ohc=GYEdvRt-5WcQ7kNvwEBWXno&_nc_oc=Adol6uLCbNbN05RZUCRyHr_lEtjBKi-4vntl93vxLX8rHwOqdrYU8T1Ng5NRBQoGK7_kWtcHEZLAiMmNu7ZVgK0v&_nc_zt=23&_nc_ht=scontent.fbzv3-2.fna&_nc_gid=hIQClZIeSJuuRi6bV2OWXg&_nc_ss=7b2a8&oh=00_Af_0-VuDazsRoZGtcXql1qeuVU7S1MvqjsTZeVoNKWzDLg&oe=6A2498B7" alt="Training">
+                          
+                        </div>
+                        <div class="event-content-premium">
+                            <div class="event-meta mb-2">
+                                <span class="me-3"><i class="fa-solid fa-users text-primary me-2"></i> Siège Dream</span>
+                                <span><i class="fa-solid fa-tag text-primary me-1"></i> Formation</span>
+                            </div>
+                            <h4 class="fw-800 mb-3"><a href="#" class="text-dark text-decoration-none">Formation intensive React & Flutter</a></h4>
+                            <p class="small text-muted mb-4">Programme complet de transfert de compétences pour vos équipes de développement...</p>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
 
 
 <!-- SECTION PROCESS - DESIGN EXACT IMAGE -->
@@ -1199,6 +1613,24 @@ besoins spécifiques de chaque client.</p>
                 disableOnInteraction: false,
             }
         });
+         const brandsSwiper = new Swiper('.brands-swiper-inotek', {
+        slidesPerView: 2, // 2 logos sur mobile
+        spaceBetween: 30,
+        loop: true,
+        speed: 1000, // Vitesse de transition
+        autoplay: {
+            delay: 2000,
+            disableOnInteraction: false,
+        },
+        breakpoints: {
+            640: {
+                slidesPerView: 3,
+            },
+            1024: {
+                slidesPerView: 5, // 5 logos sur ordinateur
+            },
+        }
+    });
     </script>
     <script>
         // Simple IntersectionObserver to animate elements with data-aos (AOS-like)
